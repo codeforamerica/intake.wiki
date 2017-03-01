@@ -4,7 +4,7 @@
 
 [Installation](https://github.com/codeforamerica/intake/wiki/Installation-&-Setup)
 
-Testing
+[Testing](https://github.com/codeforamerica/intake/wiki/Testing)
 
 Debugging
 
