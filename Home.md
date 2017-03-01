@@ -1,1 +1,1 @@
-Welcome to the intake wiki!
+Welcome to the wiki for **[intake](https://github.com/codeforamerica/intake)**, the primary repo for [Code For America](https://www.codeforamerica.org/)'s **[Clear My Record](https://clearmyrecord.codeforamerica.org/)**.
