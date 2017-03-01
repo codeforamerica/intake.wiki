@@ -1,6 +1,6 @@
 ## Installation and Setup
 
-Quickstart
+[Quickstart](https://github.com/codeforamerica/intake/wiki/Quickstart)
 
 Installation
 
