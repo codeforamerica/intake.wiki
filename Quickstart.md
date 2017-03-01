@@ -1,8 +1,7 @@
-Quickstart
+### Quickstart
 
 An overview of the command line steps to get started
-
-```
+```sh
 git clone https://github.com/codeforamerica/intake.git
 cd intake
 createdb intake
