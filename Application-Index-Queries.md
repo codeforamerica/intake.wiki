@@ -1,6 +1,6 @@
 For organizations who have incoming transfers, we run 13 separate queries when running `services.applications_service.get_applications_index_for_org_user`.
 
-```sql
+```SQL
 -- get the profile
 SELECT
 	"user_accounts_userprofile"."id",
