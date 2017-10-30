@@ -15,7 +15,8 @@
 4. Reload essential fixtures, `./manage.py load_essential_data` 
 5. Review the "Application Questions" spreadsheet, add any new fields to `formation/fields.py` 
 6. Add new named `FormSpec` and include in `COUNTY_FORM_SPECS` in `formation/forms.py` 
-7. If new fields are added, make sure they will be displayed properly in `formation/templates/formation/intake_display.jinja` and in `printing/pdf_form_display.py` 
+7. If new fields are added, make sure they will be displayed properly in
+   `formation/templates/formation/intake_display.jinja` and in `printing/pdf_form_display.py` 
 8. Add mock answers function in `intake/tests/mock_county_forms/__init__.py` 
 9. Create new fixtures `./manage.py new_fixtures` 
 10. Add created fixtures to `project/fixtures_index.py` 
@@ -27,8 +28,8 @@
 
 ### Front
 Front is used for general correspondence & customer support, as well as handling applicant
-replies to SMS status updates and followup messages. No one needs access to Front unless they are engaging in direct
-communications with applicants.
+replies to SMS status updates and followup messages. No one needs access to Front unless they are
+engaging in direct communications with applicants.
 Front charges us based on the number of accounts, so we should limit to only those necessary.
 Front has limited auditing and account access controls, and an incomplete security policy. They 
 Annie Lo (applicant support contractor) is the primary user of Front. Current administrators include:

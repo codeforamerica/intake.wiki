@@ -6,6 +6,6 @@
 
 [Testing](https://github.com/codeforamerica/intake/wiki/Testing)
 
-Debugging
+[Releasing & Deploying](https://github.com/codeforamerica/intake/wiki/ReleasingAndDeploying)
 
-Static Asset Handling
+[Administrative Access](https://github.com/codeforamerica/intake/wiki/AdministrativeAccess)
