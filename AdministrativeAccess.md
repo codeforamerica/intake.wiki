@@ -64,11 +64,11 @@ GeckoBoard is managed by Code For America (not CMR-specific). Various people hav
 individually. It does not contain PII.
 
 ### Namecheap
-Namecheap is managed through a central Code for America account that is stored in LastPass.
+Namecheap is managed through a central Code for America account. It is only accessed by the infra team.
 
  
 ### Optimizely
-Optimizely has never been used, but an account was created in anticipation of user.
+Optimizely has never been used, but an account was created in anticipation of use.
 It is owned by Tiffany.
 
 ### Heroku
