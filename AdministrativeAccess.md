@@ -21,7 +21,7 @@ Annie Lo (applicant support contractor) is the primary user of Front. Current ad
 - Jazmyn
 - Jenny MT
 - Tiffany Andrews
-- Laura (invited)
+- Laura Kogler
 
 ### Twilio
 Twilio is connected to the Front account for sending and receiving SMS messages. We also have
