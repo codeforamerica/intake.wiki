@@ -8,6 +8,21 @@
 ## Using the Django Admin
 ## Using clips
 
+## Adding a new county to the website
+1. Add new county fixture in `intake/fixtures/counties.json` 
+2. Add new organization fixture in `user_accounts/fixtures/organizations.json` . Make sure `is_live=False` .
+3. Edit `project/jinja2.py` if necessary.
+4. Reload essential fixtures, `./manage.py load_essential_data` 
+5. Review the "Application Questions" spreadsheet, add any new fields to `formation/fields.py` 
+6. Add new named `FormSpec` and include in `COUNTY_FORM_SPECS` in `formation/forms.py` 
+7. If new fields are added, make sure they will be displayed properly in `formation/templates/formation/intake_display.jinja` and in `printing/pdf_form_display.py` 
+8. Add mock answers function in `intake/tests/mock_county_forms/__init__.py` 
+9. Create new fixtures `./manage.py new_fixtures` 
+10. Add created fixtures to `project/fixtures_index.py` 
+11. Run tests `make test` 
+12. Manually check that you can apply to the new county
+13. Manually check that you can login as the new county and see fake applications & that correct fields are shown
+
 ## 3rd Party services
 
 ### Front
