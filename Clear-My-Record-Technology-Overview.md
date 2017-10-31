@@ -1,5 +1,3 @@
-# Clear My Record Technology Overview
-
 [Clear My Record](https://clearmyrecord.codeforamerica.org) is a web app built in Django that refers applicants to [legal partners](https://clearmyrecord.codeforamerica.org/partners/) who assist with record clearance. The app has two groups of users: **applicants**, who apply for assistance, and **org users**, who give legal services to applicants.
 
 
