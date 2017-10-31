@@ -2,7 +2,8 @@
 
 ## Environments
 
-We have 4 constant Heroku deployments that exist.
+We have 4 Heroku deployments:
+
 - `cmr-demo`, which automatically deploys the `develop` branch. This app 
   contains fake data and is used for demoing the functionality or 
   manual testing.
