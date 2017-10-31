@@ -1,10 +1,12 @@
 
+[Tech Overview](https://github.com/codeforamerica/intake/wiki)
+
 [Quickstart](https://github.com/codeforamerica/intake/wiki/Quickstart)
 
-[Installation](https://github.com/codeforamerica/intake/wiki/Installation-&-Setup)
+[Installation & Setup](https://github.com/codeforamerica/intake/wiki/Installation-&-Setup)
 
-[Testing](https://github.com/codeforamerica/intake/wiki/Testing)
+[Testing & Debugging](https://github.com/codeforamerica/intake/wiki/Testing-&-Debugging)
 
-[Releasing & Deploying](https://github.com/codeforamerica/intake/wiki/ReleasingAndDeploying)
+[Releasing & Deploying](https://github.com/codeforamerica/intake/wiki/Releasing-&-Deploying)
 
-[Administrative Access](https://github.com/codeforamerica/intake/wiki/AdministrativeAccess)
+[Administrative Access](https://github.com/codeforamerica/intake/wiki/Administrative-Access)

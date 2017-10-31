@@ -1,5 +1,3 @@
-# Releasing & Deploying
-
 ## Environments
 
 We have 4 Heroku deployments:
