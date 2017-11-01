@@ -1,7 +1,7 @@
 
 - [User Accounts in the Clear My Record app](#user-accounts-in-the-clear-my-record-app)
     - [Inviting New Users](#inviting-new-users)
-        - [Permission Groups](#permission-groups)
+    - [Permission Groups](#permission-groups)
     - [Using the Django Admin](#using-the-django-admin)
     - [Using clips](#using-clips)
 - [3rd Party services](#3rd-party-services)
@@ -47,7 +47,7 @@ changes need to be made by clicking the "staff" and "superuser" checkboxes in
 the Django admin site (under [`/admin/auth/user/`](https://clearmyrecord.codeforamerica.org/admin/auth/user/)) after they have activated 
 their account.
  
-#### Permission Groups
+### Permission Groups
 
 - **application_reviewers**. `application_reviewers` are users who need 
 to access and review applications. All org users are application_reviewers.
