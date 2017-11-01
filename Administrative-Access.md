@@ -1,33 +1,85 @@
 
 # Admin Tasks & Accounts
 
-## Making Deployments
-## Ansible Tower
-## Account in the Production app
-## Inviting New Users
-## Using the Django Admin
-## Using clips
 
-## Adding a new county to the website
-1. Add new county fixture in `intake/fixtures/counties.json` 
-2. Add new organization fixture in `user_accounts/fixtures/organizations.json` . Make sure `is_live=False` .
-3. Edit `project/jinja2.py` if necessary.
-4. Reload essential fixtures, `./manage.py load_essential_data` 
-5. Review the "Application Questions" spreadsheet, add any new fields to `formation/fields.py` 
-6. Add new named `FormSpec` and include in `COUNTY_FORM_SPECS` in `formation/forms.py` 
-7. If new fields are added, make sure they will be displayed properly in
-   `formation/templates/formation/intake_display.jinja` and in `printing/pdf_form_display.py` 
-8. Add mock answers function in `intake/tests/mock_county_forms/__init__.py` 
-9. Create new fixtures `./manage.py new_fixtures` 
-10. Add created fixtures to `project/fixtures_index.py` 
-11. Run tests `make test` 
-12. Manually check that you can apply to the new county
-13. Manually check that you can login as the new county and see fake applications & that correct fields are shown
+## User Accounts in the Clear My Record app
+
+Accessing the admin functionality within the Clear My Record App requires a 
+user account with the necessary privileges (`is_superuser=True`, `is_staff`).
+
+
+### Inviting New Users
+
+New users can be invited at [`/invitations/send-invite`](https://clearmyrecord.codeforamerica.org/invitations/send-invite/). When logged in as a 
+staff user, a link to invite new users can be found at [`/accounts/profile/`](https://clearmyrecord.codeforamerica.org/accounts/profile/).
+Users must be linked to the correct organization and added to groups that 
+correspond to their expected permissions.
+
+When users access email invitation links, they encounter a sign-up form that
+fills in details for their profile.
+ 
+If a user needs to added to staff or designated as a superuser, those 
+changes need to be made by clicking the "staff" and "superuser" checkboxes in 
+the Django admin site (under [`/admin/auth/user/`](https://clearmyrecord.codeforamerica.org/admin/auth/user/)) after they have activated 
+their account.
+ 
+#### Permission Groups
+
+- **application_reviewers**. `application_reviewers` are users who need 
+to access and review applications. All org users are application_reviewers.
+- **performance_monitors**. This is a now-deprecated group that was used for
+ giving access to private aggregate statistics without giving access to 
+ review applications.
+- **followup_staff**. These are users who directly communicate with 
+applicants and need to review the status of their cases with each assisting 
+county partner. The handle replies to automated followups with applicants. 
+They are able to add notes and tags to form submissions. This group 
+generally includes cfa staff who are allowed to engage in appicant support.
+- **clips_users**. These are users who are allowed to run SQL queries on a 
+copy of the database that has been cleared of personally identifiable 
+information. All CfA staff with user accounts are generally clips users. See 
+below for more information about the clips app.
+
+### Using the Django Admin
+
+Django has a built in admin site that is accessible by any user with 
+`is_staff = True`. You can access the site [at `/admin/`](https://clearmyrecord.codeforamerica.org/admin/) using your login 
+credentials.
+
+Accessing the admin site is necessary for marking new users as staff or 
+superuser, or for changing their groups or permissions.
+
+### Using clips
+
+[At `/clips/`](https://clearmyrecord.codeforamerica.org/clips/) there is a minimal app for running custom queries on a copy
+ of 
+the database purged of sensitive info, intended to mimic the functionality 
+of
+[Heroku's Dataclips feature](https://devcenter.heroku.com/articles/dataclips).
+Users must be in the `clips_users` group to access the page, and there are 
+currently no links to the URL. The URL must be accessed directly.
 
 ## 3rd Party services
 
+
+### LastPass
+
+Code for America uses LastPass to manage authentication information, and we 
+store a number of shared logins in shared folders in LastPass.
+- **Shared-ClearMyRecord:** used for anyone on the clear my record team. 
+This includes logins to demo and stage environments, the email testing 
+account, and more
+- **Shared-ClearMyRecordApplicantSupport:** used for any shared logins that 
+are specific to applicant support, such as the main gmail account. This 
+should only be shared with people who need access to applicant's personal 
+information.
+- **Shared-ClearMyRecordGrowthCampaigns:** used for shared accounts that 
+pertain to growth campains, such as MailChimp
+- **Shared-CfA Staff:** used for shared logins used across the organization.
+
 ### Front
-Front is used for general correspondence & customer support, as well as handling applicant
+[Front](https://app.frontapp.com/) is used for general correspondence & customer support, as well as 
+handling applicant
 replies to SMS status updates and followup messages. No one needs access to Front unless they are
 engaging in direct communications with applicants.
 Front charges us based on the number of accounts, so we should limit to only those necessary.
@@ -39,24 +91,46 @@ Annie Lo (applicant support contractor) is the primary user of Front. Current ad
 - Tiffany Andrews
 - Laura Kogler
 
+### Gmail
+We have two email accounts on Gmail:
+- `clearmyrecord@codeformerica.org`, used as a central point of contact for 
+communicating with both applicants and county partners. This email is 
+managed by Front, but you can login to the account using the password stored
+ in LastPass. This account is managed by the admins of Code for America's 
+ Google Org account
+- `cmrtestuser@gmail.com`, used for testing email functionality. This email 
+is used for all fake seed data applicants and fake county partner accounts. 
+The login information is stored in LastPass.
+
+### Mailing Lists
+We have two mailing lists setup using Code for America's 
+ Google Org account.
+- `clearmyrecord-alerts@codeforamerica.org`, used for sending important 
+alerts about bugs, errors, performance issues, or anything else.
+- `cmrpartnerships@codeforamerica.org`, used as a point of contact for 
+partnerships communications.
+
 ### Twilio
-Twilio is connected to the Front account for sending and receiving SMS messages. We also have
+[Twilio](https://www.twilio.com/console/phone-numbers/PN27c6b54f4f70b35cddeda6cde583a4ae) is connected to the Front account for sending and receiving SMS 
+messages. We also have
 a small app `phone`, which integrates with Twilio to handle incoming Voicemails to our main
 phone number.
 Twilio is administered by logging in with a CfA-wide account (kept in LastPass)
 and then accessing the `Clear My Record` or `Clear My Record (Testing)` subaccounts.
 
 ### Mailgun
-Mailgun is used for relaying email replies to status updates and for validating emails.
+[Mailgun](https://app.mailgun.com/app/) is used for relaying email replies to status updates and for 
+validating emails.
 Mailgun is administered with individual accounts (Ben, Mikela, Laura) and recently invited
 `infra@codeforamerica.org` in order to switch billing.
 
 ### Slack
-Slack is used for posting specific types of alerts. Slack is administered by CfA and each
+[Slack](https://cfa.slack.com/messages/G0VCZUQ6Q/) is used for posting specific types of alerts. Slack is administered
+ by CfA and each
 slack account can administer notifications.
 
 ### New Relic
-New Relic is used to monitor performance. It does not contain PII.
+[New Relic](https://rpm.newrelic.com/accounts/1436681/applications/26880115) is used to monitor performance. It does not contain PII.
 Anyone on the Clear My Record team or contracting with us should be allowed to access it.
 It is administered by:
 - Lou
@@ -66,21 +140,25 @@ It is administered by:
 - infra@codeforamerica.org (Owner)
 
 ### Mixpanel
-Mixpanel is used to track usage and analytics. It does not contain PII. It is owned by Lou.
+[Mixpanel](https://mixpanel.com/report/1083516/funnels/#view/2700146/conversion_unit:day,from_date:-29,to_date:0) is used to track usage and analytics. It does not contain PII. 
+It is owned by Lou.
 Anyone on the Clear My Record team, including contractors, should be able to access it.
 
 ### Google Analytics
-Google Analytics is used to track acquisition and general analytics. It does not contain PII.
+[Google Analytics](https://analytics.google.com/analytics/web/#report/defaultid/a75601029w114042541p119150247/) is used to track acquisition and general analytics. It 
+does not contain PII.
 Anyone on the Clear My Record team, including contractors, should be able to access it.
 It is administered by Laura, Mikela, Lou, Tiffany, Jenny, and Ben.
 
 
 ### GeckoBoard
-GeckoBoard is managed by Code For America (not CMR-specific). Various people have been added
+[GeckoBoard](https://app.geckoboard.com/edit/dashboards/229451) is managed by Code For America (not CMR-specific). Various 
+people have been added
 individually. It does not contain PII.
 
 ### Namecheap
-Namecheap is managed through a central Code for America account. It is only accessed by the infra team.
+[Namecheap](https://www.namecheap.com/) is managed through a central Code for America account. It is 
+only accessed by the infra team.
 
  
 ### Optimizely
@@ -88,29 +166,33 @@ Optimizely has never been used, but an account was created in anticipation of us
 It is owned by Tiffany.
 
 ### Heroku
-Heroku apps appear to have permissions added individually to each 
+[Heroku apps](https://dashboard.heroku.com/pipelines/53a28e54-660e-420a-8957-69e9b00dc020) have permissions added individually to each 
 app. infra@codeforamerica.org currently owns `cmr-prod`.
 
 ### Github
-Github is used for storing our application code and tracking issues.
+[Github](https://github.com/codeforamerica/intake) is used for storing our application code and tracking issues.
 There is a Clear My Record Github Team, that includes everyone actively involved in
 Clear My Record. Mikela, Laura, and Ben are the maintainers of the team.
 
 ### Travis
-Travis CI is managed through our Github accounts, and thus matches the same permissions and
+[Travis CI](https://travis-ci.org/codeforamerica/intake/) is managed through our Github accounts, and thus matches the 
+same permissions and
 settings as the github repo.
 
 ### Code Climate
-Code Climate is managed through our Github accounts, and thus matches the same permissions and
+[Code Climate](https://codeclimate.com/github/codeforamerica/intake) is managed through our Github accounts, and thus matches the
+ same permissions and
 settings as the github repo.
 
 ### Requires.io
-Requires.io is managed through our Github accounts, and thus matches the same permissions and
+[Requires.io](https://requires.io/github/codeforamerica/intake/requirements/?branch=develop) is managed through our Github accounts, and thus matches the 
+same permissions and
 settings as the github repo.
 
 ### AWS
 
-AWS access is setup using IAM. There are two major levels of access:
+[AWS access](
+https://860089363282.signin.aws.amazon.com/console) is setup using IAM. There are two major levels of access:
 `infra` and `developer-specific`, each corresponding to an IAM group
 with a set of permissions. `infra` users have full administrative
 permissions. `developer-specific` users can read and write specific

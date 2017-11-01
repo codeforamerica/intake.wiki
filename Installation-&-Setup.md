@@ -1,24 +1,78 @@
 ## Requirements
-To get a local version of intake running, you'll need to have the following installed:
-*   [python 3.5](https://github.com/codeforamerica/howto/blob/master/Python-Virtualenv.md) (note that python 3.5 includes `venv`, a standard library module. Separate installation of virtualenv is unnecessary)
-*   [Node.js 7.4 and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
-*   [Gulp](https://github.com/gulpjs/gulp/blob/master/docs/getting-started.md), simply follow step 1 to enable the `gulp` command from your terminal.
-*   [Local PostreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
+To get a local version of intake running, you'll need to have the following 
+installed:
+*   [Python 3.6](https://github
+.com/codeforamerica/howto/blob/master/Python-Virtualenv.md) (note that 
+python 3.6 includes `venv`, a standard library module. Separate installation of virtualenv is unnecessary)
+*   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
+*   [PostreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
 
 
 ## Installation
 
-Be sure to install all the dependencies in a python virtual environment. `make install` will install both npm packages as well as python packages.
+Installation quick-start steps:
 
 ```sh
 git clone https://github.com/codeforamerica/intake.git
 cd intake
-python3 -m venv .  # or virtualenv .
-source bin/activate
+python3 -m venv .venv
+source .venv/bin/activate
 make install
 ```
 
-## Copy the local settings
+### The virtual environment
+
+Note that running 
+```sh
+python3 -m venv .venv
+```
+
+Creates a folder in the current directory named `.venv`, which will contain 
+files and folders for a python virtual environment, such as `lib`, 
+`include`, `share`, and `bin`.
+
+You may wish to create your virtual environment in a different location with
+ a different name, for example:
+
+```sh
+python3 -m venv ~/envs/pyvenv36
+```
+or
+
+```sh
+python3 -m venv ./venv
+```
+
+If you use a different location or name, be sure to run `source` on the 
+correct `activate` script. For example:
+
+```sh
+source ~/envs/pyvenv36/bin/activate
+```
+or
+
+```sh
+source ./venv/bin/activate
+```
+
+### Running `make install`
+
+The `make install` command installs two types of dependencies.
+
+First it installs Python dependencies as described in `requirements/dev.txt`.
+
+```sh
+pip install -r requirements/dev.txt
+```
+
+Second, it installs npm dependencies listed in `package.json` (which are used 
+for static asset processing).
+
+```sh
+npm install
+```
+
+## Local settings
 
 ```sh
 cp ./local_settings.py.example ./local_settings.py

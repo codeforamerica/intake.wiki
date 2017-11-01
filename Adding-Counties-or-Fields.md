@@ -1,0 +1,45 @@
+
+## Steps for adding a new county:
+
+1. Add the county information to `intake/fixtures/counties.json`
+1. Add the organization's information to `user_accounts/fixtures/organizations
+.json`. If the `is_live` attribute is set to `false`, 
+then the organization will not be an option on the `/apply/` page nor will 
+it be listed on the `/partners/` page on `cmr-prod` (but it will be visible 
+on `cmr-demo`).
+1. List the org name and url in `project/jinja2.py` (Ideally this step will 
+be refactored away eventually).
+1. Add a form spec for the county in `formation/forms.py`. Make sure to list it
+ at the bottom in `INPUT_FORM_SPECS`.
+1. Write a method in `intake/tests/mock_county_answers/__init__.py` using 
+ the slug given in `organizations.json`.
+1. To load your new county and org, run `./manage.py load_essential_data`
+1. Create new seed data and test fixtures for the county by running `./manage
+.py 
+new_fixtures`
+1. Add the newly created mock submissions fixture file (in 
+`intake/fixtures/`) to `MOCK_APPLICATION_FIXTURES` in 
+`project/fixtures_index.py`.
+1. Run the test suite, `make test`
+1. Manually verify that you can apply to the new county
+1. Manually verify that you can login as a user at the new county and that 
+reviewing applications or opening PDF printouts shows all the information 
+necessary.
+
+## Steps for adding a new field:
+
+1. add a class to `formation/fields.py`, and inherit from a field type that 
+matches your needs. If you have a set of options, list them in 
+`intake/constants.py` and import them.
+1. Be sure to set a `display_label` value, which is used to label the 
+applicant's input when displayed for org users on the app detail page, in 
+printouts, and in downloaded CSVs of applicant data. By default, display 
+labels are generated from the context key by replacing underscores (`"_"`) 
+with spaces and capitalizing the first letter.
+1. List the field it in the correct location in 
+`formation/templates/intake_display.jinja` 
+template, using the `_display` suffix.
+1. List the field in `printing/pdf_form_display.py` so that it will be shown
+ in printouts.
+ 
+ 
