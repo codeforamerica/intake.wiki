@@ -1,6 +1,29 @@
 
-# Admin Tasks & Accounts
-
+- [User Accounts in the Clear My Record app](#user-accounts-in-the-clear-my-record-app)
+    - [Inviting New Users](#inviting-new-users)
+        - [Permission Groups](#permission-groups)
+    - [Using the Django Admin](#using-the-django-admin)
+    - [Using clips](#using-clips)
+- [3rd Party services](#3rd-party-services)
+    - [LastPass](#lastpass)
+    - [Front](#front)
+    - [Gmail](#gmail)
+    - [Mailing Lists](#mailing-lists)
+    - [Twilio](#twilio)
+    - [Mailgun](#mailgun)
+    - [Slack](#slack)
+    - [New Relic](#new-relic)
+    - [Mixpanel](#mixpanel)
+    - [Google Analytics](#google-analytics)
+    - [GeckoBoard](#geckoboard)
+    - [Namecheap](#namecheap)
+    - [Optimizely](#optimizely)
+    - [Heroku](#heroku)
+    - [Github](#github)
+    - [Travis](#travis)
+    - [Code Climate](#code-climate)
+    - [Requires.io](#requires.io)
+    - [AWS](#aws)
 
 ## User Accounts in the Clear My Record app
 

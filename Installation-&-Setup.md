@@ -1,8 +1,7 @@
 ## Requirements
 To get a local version of intake running, you'll need to have the following 
 installed:
-*   [Python 3.6](https://github
-.com/codeforamerica/howto/blob/master/Python-Virtualenv.md) (note that 
+*   [Python 3.6](https://github.com/codeforamerica/howto/blob/master/Python-Virtualenv.md) (note that 
 python 3.6 includes `venv`, a standard library module. Separate installation of virtualenv is unnecessary)
 *   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
 *   [PostreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
@@ -81,7 +80,10 @@ cp ./local_settings.py.example ./local_settings.py
 
 ## Set up the database
 
-Make sure you have a local PostgreSQL database, and that you know the login information. Add this database information to `local_settings.py`. If you're not sure how to setup a PostgreSQL database, [read more documentation]([Local PostreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)) before proceeding.
+Make sure you have a local PostgreSQL database, and that you know the login 
+information. Add this database information to `local_settings.py`. If you're
+not sure how to setup a PostgreSQL database,
+[here is a how-to guide](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md).
 
 For example, if I have a default user named `postgres`:
 

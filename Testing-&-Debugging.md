@@ -32,6 +32,17 @@ make test \
 
 As you can see, the `SCOPE` variable should use the syntax of a python import path.
 
+## Behave Tests
+
+You can run the browser test suite using the following command:
+
+```sh
+make test.behave
+```
+
+The Behave tests open a live connection to Browserstack. Consequently, these
+tests will not run without an internet connection.
+
 ## Debugging and introspection
 
 The requirements include a few libraries that are helpful for debugging and exploring functionality.
