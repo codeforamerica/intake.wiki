@@ -28,7 +28,8 @@
 ## User Accounts in the Clear My Record app
 
 Accessing the admin functionality within the Clear My Record App requires a 
-user account with the necessary privileges (`is_superuser=True`, `is_staff`).
+user account with the necessary privileges. `is_staff`, `is_superuser` and 
+permission groups are used to manage privileges.
 
 
 ### Inviting New Users
