@@ -14,3 +14,5 @@
 [Administrative Access](https://github.com/codeforamerica/intake/wiki/Administrative-Access)
 
 [Adding Counties or Form Fields](https://github.com/codeforamerica/intake/wiki/Adding-Counties-or-Fields)
+
+[PDF-Handling](https://github.com/codeforamerica/intake/wiki/PDF-Handling)
