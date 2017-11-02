@@ -9,6 +9,8 @@
 
 [Releasing & Deploying](https://github.com/codeforamerica/intake/wiki/Releasing-&-Deploying)
 
+[Commands & Tasks](https://github.com/codeforamerica/intake/wiki/Commands-&-Tasks)
+ 
 [Administrative Access](https://github.com/codeforamerica/intake/wiki/Administrative-Access)
 
 [Adding Counties or Form Fields](https://github.com/codeforamerica/intake/wiki/Adding-Counties-or-Fields)
