@@ -26,8 +26,9 @@ reporting on the totals for each organization.
 - `./manage.py send_followups`. Run daily at Noon 
 Pacific using Heroku Scheduler. On weekdays, this sends an email to any user
  at an organization that doesn't use status notifications.
-- `./manage.py alert_if_org_is_absent`. Run ____ using Heroku Scheduler. 
-This will send an email to `clearmyrecord-alerts` alerting us of any 
+- `./manage.py alert_if_org_is_absent`. Run daily at 10 AM Pacfic using Heroku 
+Scheduler. On the first of the month, this will send an email to 
+`clearmyrecord-alerts` alerting us of any 
 organizations that have not logged in recently and have unread applications.
 - `./manage.py upload_data`. Used on `cmr-prod` to dump data from the 
 production database to S3, so that stage can sync to match production.
