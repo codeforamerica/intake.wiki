@@ -16,8 +16,6 @@ auto-imports all models and other helpful objects.
 
 ## Regularly-Scheduled Tasks
 
-- `./manage.py heroku_release`. This command is run whenever Heroku deploys 
-  a new app. It runs `migrate` and then `load_essential_data`.
 - `./manage.py send_unopened_apps_notification`. Run daily at 7:00 AM 
 Pacific using Heroku Scheduler. On weekdays, this checks for unread 
 applications and sends each organization an email about the amount of new 
@@ -30,10 +28,6 @@ Pacific using Heroku Scheduler. On weekdays, this sends an email to any user
 Scheduler. On the first of the month, this will send an email to 
 `clearmyrecord-alerts` alerting us of any 
 organizations that have not logged in recently and have unread applications.
-- `./manage.py upload_data`. Used on `cmr-prod` to dump data from the 
-production database to S3, so that stage can sync to match production.
-- `./manage.py download_data`. Used on `cmr-stage` to pull in data from S3 
-and sync the staging database to match production.
 
 ### Other tasks
 
