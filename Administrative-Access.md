@@ -12,16 +12,12 @@
     - [Twilio](#twilio)
     - [Mailgun](#mailgun)
     - [Slack](#slack)
-    - [New Relic](#new-relic)
     - [Mixpanel](#mixpanel)
     - [Google Analytics](#google-analytics)
     - [GeckoBoard](#geckoboard)
-    - [Namecheap](#namecheap)
     - [Optimizely](#optimizely)
-    - [Heroku](#heroku)
     - [Github](#github)
     - [Travis](#travis)
-    - [Code Climate](#code-climate)
     - [Requires.io](#requires.io)
     - [AWS](#aws)
 
@@ -153,16 +149,6 @@ Mailgun is administered with individual accounts (Ben, Mikela, Laura) and recent
  by CfA and each
 slack account can administer notifications.
 
-### New Relic
-[New Relic](https://rpm.newrelic.com/accounts/1436681/applications/26880115) is used to monitor performance. It does not contain PII.
-Anyone on the Clear My Record team or contracting with us should be allowed to access it.
-It is administered by:
-- Lou
-- Laura
-- Mikela
-- John O'Duinn
-- infra@codeforamerica.org (Owner)
-
 ### Mixpanel
 [Mixpanel](https://mixpanel.com/report/1083516/funnels/#view/2700146/conversion_unit:day,from_date:-29,to_date:0) is used to track usage and analytics. It does not contain PII. 
 It is owned by Lou.
@@ -180,18 +166,9 @@ It is administered by Laura, Mikela, Lou, Tiffany, Jenny, and Ben.
 people have been added
 individually. It does not contain PII.
 
-### Namecheap
-[Namecheap](https://www.namecheap.com/) is managed through a central Code for America account. It is 
-only accessed by the infra team.
-
- 
 ### Optimizely
 Optimizely has never been used, but an account was created in anticipation of use.
 It is owned by Tiffany.
-
-### Heroku
-[Heroku apps](https://dashboard.heroku.com/pipelines/53a28e54-660e-420a-8957-69e9b00dc020) have permissions added individually to each 
-app. infra@codeforamerica.org currently owns `cmr-prod`.
 
 ### Github
 [Github](https://github.com/codeforamerica/intake) is used for storing our application code and tracking issues.
