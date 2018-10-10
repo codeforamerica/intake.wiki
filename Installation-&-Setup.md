@@ -19,6 +19,8 @@ source .venv/bin/activate
 make install
 ```
 
+Note: The installation will require Java - make sure you download JDK 8, since future releases of Java break the included pdfparser.jar. [JDK 8 is available here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+
 ### The virtual environment
 
 Note that running 
