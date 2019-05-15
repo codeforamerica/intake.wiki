@@ -4,7 +4,7 @@ installed:
 *   [Python 3.6](https://github.com/codeforamerica/howto/blob/master/Python-Virtualenv.md) (note that 
 python 3.6 includes `venv`, a standard library module. Separate installation of virtualenv is unnecessary)
 *   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
-*   [PostreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
+*   [PostgreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
 
 
 ## Installation
@@ -19,7 +19,12 @@ source .venv/bin/activate
 make install
 ```
 
-Note: The installation will require Java - make sure you download JDK 8, since future releases of Java break the included pdfparser.jar. [JDK 8 is available here](https://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html)
+Note: The installation will require Java - make sure you download JDK 8, since future releases of Java break the included pdfparser.jar. 
+
+```sh
+brew tap adoptopenjdk/openjdk
+brew cask install adoptopenjdk8
+```
 
 ### The virtual environment
 
