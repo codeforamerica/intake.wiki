@@ -1,6 +1,8 @@
 ## Requirements
 To get a local version of intake running, you'll need to have the following 
 installed:
+*   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
+*   [PostgreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
 *   Python 3.6: We recommend using `pyenv` to manage your python versions across projects.
 ```sh
 brew install pyenv
@@ -8,8 +10,7 @@ eval "$(pyenv init -)" #also add this to your .bash_profile or similar shell con
 CFLAGS="-I$(xcrun --show-sdk-path)/usr/include" pyenv install 3.6.8
 ```
 If you are using `pyenv` then in the terminal `python` will refer to whichever version of python is currently set by `pyenv`.
-*   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
-*   [PostgreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
+
 *   OpenJDK 8: OpenJDK is the open source version of Java
 ```sh
 brew tap adoptopenjdk/openjdk
