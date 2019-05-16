@@ -5,6 +5,18 @@ installed:
 python 3.6 includes `venv`, a standard library module. Separate installation of virtualenv is unnecessary)
 *   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
 *   [PostgreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
+*   OpenJDK 8: OpenJDK is the open source version of Java
+```sh
+brew tap adoptopenjdk/openjdk
+brew cask install adoptopenjdk8
+```
+
+You may have a newer version of OpenJDK or Java already installed on your machine. You will need to uninstall all other versions of OpenJDK and Java. Check that you have the correct version with
+
+```sh
+java -version
+```
+
 
 
 ## Installation
@@ -21,16 +33,7 @@ make install
 
 Note: The installation will require OpenJDK - make sure you download OpenJDK 8, since newer releases break the included pdfparser.jar.
 
-```sh
-brew tap adoptopenjdk/openjdk
-brew cask install adoptopenjdk8
-```
 
-You may have a newer version of OpenJDK or Java already installed on your machine. You will need to uninstall all other versions of OpenJDK and Java. Check that you have the correct version with
-
-```sh
-java -version
-```
 
 ### The virtual environment
 
