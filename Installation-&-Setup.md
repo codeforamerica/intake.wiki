@@ -31,7 +31,8 @@ Installation quick-start steps:
 ```sh
 git clone https://github.com/codeforamerica/intake.git
 cd intake
-python3 -m venv .venv
+pyenv local 3.6.8
+python -m venv .venv
 source .venv/bin/activate
 make install
 ```
@@ -44,7 +45,7 @@ Note: The installation will require OpenJDK - make sure you download OpenJDK 8, 
 
 Note that running 
 ```sh
-python3 -m venv .venv
+python -m venv .venv
 ```
 
 Creates a folder in the current directory named `.venv`, which will contain 
@@ -55,7 +56,7 @@ You may wish to create your virtual environment in a different location with
  a different name, for example:
 
 ```sh
-python3 -m venv ~/envs/pyvenv36
+python -m venv ~/envs/pyvenv36
 ```
 or
 
