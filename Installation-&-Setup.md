@@ -4,7 +4,7 @@ installed:
 *   Python 3.6: We recommend using `pyenv` to manage your python versions across projects.
 ```sh
 brew install pyenv
-eval "$(pyenv init -)" //also add this to your .bash_profile or similar shell config
+eval "$(pyenv init -)" #also add this to your .bash_profile or similar shell config
 CFLAGS="-I$(xcrun --show-sdk-path)/usr/include" pyenv install 3.6.8
 ``` 
 *   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
