@@ -19,11 +19,17 @@ source .venv/bin/activate
 make install
 ```
 
-Note: The installation will require Java - make sure you download JDK 8, since future releases of Java break the included pdfparser.jar. 
+Note: The installation will require OpenJDK - make sure you download OpenJDK 8, since newer releases break the included pdfparser.jar.
 
 ```sh
 brew tap adoptopenjdk/openjdk
 brew cask install adoptopenjdk8
+```
+
+You may have a newer version of OpenJDK or Java already installed on your machine. You will need to uninstall all other versions of OpenJDK and Java. Check that you have the correct version with
+
+```sh
+java -version
 ```
 
 ### The virtual environment
