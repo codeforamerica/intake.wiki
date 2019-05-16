@@ -62,7 +62,7 @@ python -m venv ~/envs/pyvenv36
 or
 
 ```sh
-python3 -m venv ./venv
+python -m venv ./venv
 ```
 
 If you use a different location or name, be sure to run `source` on the 
