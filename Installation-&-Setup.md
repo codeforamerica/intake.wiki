@@ -41,7 +41,6 @@ make install
 Note: The installation will require OpenJDK - make sure you download OpenJDK 8, since newer releases break the included pdfparser.jar.
 
 
-
 ### The virtual environment
 
 Note that running 
@@ -92,6 +91,11 @@ for static asset processing).
 
 ```sh
 npm install
+```
+Note: If you are having issues installing Pillow, try the following command
+
+```sh
+sudo installer -pkg /Library/Developer/CommandLineTools/Packages/macOS_SDK_headers_for_macOS_10.14.pkg -target /
 ```
 
 ## Local settings
