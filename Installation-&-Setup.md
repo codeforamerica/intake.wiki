@@ -144,3 +144,13 @@ The following command will spin up a local server at [http://localhost:8000/](ht
 ```sh
 make serve
 ```
+
+## Updating CSS
+
+The following command will watch SCSS files for changes and, once a change is detected, compile that SCSS into CSS for use in development and production.
+
+```sh
+make static.dev
+```
+
+To run this command, you will have to have the CLI SASS tools installed on your local machine. You can install with brew by running `brew install sass/sass/sass`.
