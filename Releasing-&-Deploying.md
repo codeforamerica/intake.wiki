@@ -18,3 +18,7 @@ Any pull request should either be paired on, or should be reviewed by one of
 the core Clear My Record developers.
 
 Once you are ready code be deployed from the develop branch to staging or master to production using instructions found [here](https://github.com/codeforamerica/intake-playbooks#creating-and-updating-environments) for how to use Update Lambda Environment from the Tower instance.  
+
+## Updating the Tower SSL Certificate
+
+Follow directions [here](https://docs.google.com/document/d/1cqujy3ZolYpS-O2_ChJBnQILETX61-aLh8N7A5ENZ_g/edit)
