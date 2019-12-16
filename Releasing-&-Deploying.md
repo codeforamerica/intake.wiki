@@ -5,8 +5,8 @@ We have 4 Lambda deployments:
 - `cmr-demo-r2`, deploys the `master` branch. This app 
   contains fake data and is used for demoing the functionality or 
   manual testing.
-- `cmr-staging-r2`, deploys the `develop` branch to staging.dev.clearmyrecord.org.
-- `cmr-production-r1`, deploys the 'master' branch to clearmyrecord.org.
+- `cmr-staging-r2`, deploys the `develop` branch to https://staging.dev.clearmyrecord.org.
+- `cmr-production-r1`, deploys the 'master' branch to https://clearmyrecord.org.
   
 ## Workflow for Contributing
 
