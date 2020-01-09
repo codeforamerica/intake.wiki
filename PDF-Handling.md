@@ -38,7 +38,7 @@ After the pdfparser creates a filled pdf tempfile with user-submitted answers, i
 
 1. Create the new fillable PDF
 
-Here are the field names needed to be compatible with filling:
+Here are the field names needed to be compatible with filling ([code reference here](https://github.com/codeforamerica/intake/blob/aa05a9f3f52bc2be7e48ee72bf917240ff3008a1/intake/translators/clean_slate.py#L60)):
 
 **Page One**
 * Date: `Date`
@@ -46,7 +46,6 @@ Here are the field names needed to be compatible with filling:
 * First Name: `First Name`
 * MI: `MI`
 * SSN: `Social Security Number`
-* Driver's License #: `Drivers License`
 * Date of Birth: `Date of Birth`
 * US Citizen?: `US Citizen` (Radio buttons)
 * Mailing Address: Street: `Address Street`
@@ -59,7 +58,7 @@ Here are the field names needed to be compatible with filling:
 * Phone Number/s: Work: `Work phone number`
 * Phone Number/s: Other: `Other phone number`
 * May we leave voice messages about your case at these numbers: `May we leave voicemail` (Radio buttons)
-* Email Address: `Email address`
+* Email Address: `Email Address`
 * On probation or parole?: `On probation or parole` (Radio buttons)
 * Serving a sentence?: `Serving a sentence` (Radio buttons)
 * Charged with a crime?: `Charged with a crime` (Radio buttons)
@@ -69,23 +68,13 @@ Here are the field names needed to be compatible with filling:
 * Are you currently employed: `Employed` (Radio button)
 * What is your monthly income?: `What is your monthly income`
 * What is your total monthly expense for essential needs? `Monthly expenses`
-* How did you hear about the Clean Slate Program? `How did you hear about the Clean Slate Program`
+* How did you hear about the Clean Slate Program? `How did you hear about the Clear My Record Program`
 
 **Page Two**
 * Last Name: `LastName`
 * First Name: `FirstName`
-* Race: `Race`
-* Sex: `Sex`
 * DOB: `DOB`
 * SF Number: `SSN`
-* Case Number: `Case Number`
-* Court Number: `Court Number`
-* Court Date: `Court Date`
-* Other Specified: `OTHER SPECIFIED`
-* Date of Request: `Date of Request`
-* Date Received: `Date Received`
-* Processed By: `Processed by`
-* SF Number verified: `SF Number verified`
 
 2. Upload the PDF in the admin interface:
 * Log into [CMR admin](https://clearmyrecord.org/accounts/login/)
