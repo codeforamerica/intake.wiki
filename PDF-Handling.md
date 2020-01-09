@@ -36,6 +36,8 @@ After the pdfparser creates a filled pdf tempfile with user-submitted answers, i
 
 ### Updating the Fillable PDF
 
+1. Create the new fillable PDF
+
 Here are the field names needed to be compatible with filling:
 
 **Page One**
@@ -84,6 +86,13 @@ Here are the field names needed to be compatible with filling:
 * Date Received: `Date Received`
 * Processed By: `Processed by`
 * SF Number verified: `SF Number verified`
+
+2. Upload the PDF in the admin interface:
+* Log into [CMR admin](https://clearmyrecord.org/accounts/login/)
+* Visit the [Django admin](https://clearmyrecord.org/admin)
+* Under the "Intake" header, click on "Fillable PDFs"
+* Click on "Clean Slate SF Combined"
+* Upload the new version of the fillable PDF, click "Save"
 
 ## PDF Printouts
 
