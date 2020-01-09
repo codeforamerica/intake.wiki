@@ -38,52 +38,52 @@ After the pdfparser creates a filled pdf tempfile with user-submitted answers, i
 
 Here are the field names needed to be compatible with filling:
 
-*Page One*
-Date: `Date`
-Last Name: `Last Name`
-First Name: `First Name`
-MI: `MI`
-SSN: `Social Security Number`
-Driver's License #: `Drivers License`
-Date of Birth: `Date of Birth`
-US Citizen?: `US Citizen` (Radio buttons)
-Mailing Address: Street: `Address Street`
-Mailing Address: City: `Address City`
-Mailing Address: State: `Address State` 
-Zip: `Address Zip`
-May we send you mail at this address: `May we send mail here` (Radio buttons) 
-Phone Number/s: Cell: `Cell phone number`
-Phone Number/s: Home: `Home phone number`
-Phone Number/s: Work: `Work phone number`
-Phone Number/s: Other: `Other phone number`
-May we leave voice messages about your case at these numbers: `May we leave voicemail` (Radio buttons)
-Email Address: `Email address`
-On probation or parole?: `On probation or parole` (Radio buttons)
-Serving a sentence?: `Serving a sentence` (Radio buttons)
-Charged with a crime?: `Charged with a crime` (Radio buttons)
-If you are on probation, where and until when?: `If probation where and when?`
-Have you EVER been arrested or convicted of a crime OUTSIDE of San Francisco?: `Arrested outside SF` (Radio button)
-If yes, list all the dates: `Dates arrested outside SF`
-Are you currently employed: `Employed` (Radio button)
-What is your monthly income?: `What is your monthly income`
-What is your total monthly expense for essential needs? `Monthly expenses`
-How did you hear about the Clean Slate Program? `How did you hear about the Clean Slate Program`
+**Page One**
+* Date: `Date`
+* Last Name: `Last Name`
+* First Name: `First Name`
+* MI: `MI`
+* SSN: `Social Security Number`
+* Driver's License #: `Drivers License`
+* Date of Birth: `Date of Birth`
+* US Citizen?: `US Citizen` (Radio buttons)
+* Mailing Address: Street: `Address Street`
+* Mailing Address: City: `Address City`
+* Mailing Address: State: `Address State` 
+* Zip: `Address Zip`
+* May we send you mail at this address: `May we send mail here` (Radio buttons) 
+* Phone Number/s: Cell: `Cell phone number`
+* Phone Number/s: Home: `Home phone number`
+* Phone Number/s: Work: `Work phone number`
+* Phone Number/s: Other: `Other phone number`
+* May we leave voice messages about your case at these numbers: `May we leave voicemail` (Radio buttons)
+* Email Address: `Email address`
+* On probation or parole?: `On probation or parole` (Radio buttons)
+* Serving a sentence?: `Serving a sentence` (Radio buttons)
+* Charged with a crime?: `Charged with a crime` (Radio buttons)
+* If you are on probation, where and until when?: `If probation where and when?`
+* Have you EVER been arrested or convicted of a crime OUTSIDE of San Francisco?: `Arrested outside SF` (Radio button)
+* If yes, list all the dates: `Dates arrested outside SF`
+* Are you currently employed: `Employed` (Radio button)
+* What is your monthly income?: `What is your monthly income`
+* What is your total monthly expense for essential needs? `Monthly expenses`
+* How did you hear about the Clean Slate Program? `How did you hear about the Clean Slate Program`
 
-*Page Two*
-Last Name: `LastName`
-First Name: `FirstName`
-Race: `Race`
-Sex: `Sex`
-DOB: `DOB`
-SF Number: `SSN`
-Case Number: `Case Number`
-Court Number: `Court Number`
-Court Date: `Court Date`
-Other Specified: `OTHER SPECIFIED`
-Date of Request: `Date of Request`
-Date Received: `Date Received`
-Processed By: `Processed by`
-SF Number verified: `SF Number verified`
+**Page Two**
+* Last Name: `LastName`
+* First Name: `FirstName`
+* Race: `Race`
+* Sex: `Sex`
+* DOB: `DOB`
+* SF Number: `SSN`
+* Case Number: `Case Number`
+* Court Number: `Court Number`
+* Court Date: `Court Date`
+* Other Specified: `OTHER SPECIFIED`
+* Date of Request: `Date of Request`
+* Date Received: `Date Received`
+* Processed By: `Processed by`
+* SF Number verified: `SF Number verified`
 
 ## PDF Printouts
 
