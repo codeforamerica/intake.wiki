@@ -41,34 +41,7 @@ After the pdfparser creates a filled pdf tempfile with user-submitted answers, i
 Here are the field names needed to be compatible with filling ([code reference here](https://github.com/codeforamerica/intake/blob/aa05a9f3f52bc2be7e48ee72bf917240ff3008a1/intake/translators/clean_slate.py#L60)):
 
 **Page One**
-* Date: `Date`
-* Last Name: `Last Name`
-* First Name: `First Name`
-* MI: `MI`
-* SSN: `Social Security Number`
-* Date of Birth: `Date of Birth`
-* US Citizen?: `US Citizen` (Radio buttons)
-* Mailing Address: Street: `Address Street`
-* Mailing Address: City: `Address City`
-* Mailing Address: State: `Address State` 
-* Zip: `Address Zip`
-* May we send you mail at this address: `May we send mail here` (Radio buttons) 
-* Phone Number/s: Cell: `Cell phone number`
-* Phone Number/s: Home: `Home phone number`
-* Phone Number/s: Work: `Work phone number`
-* Phone Number/s: Other: `Other phone number`
-* May we leave voice messages about your case at these numbers: `May we leave voicemail` (Radio buttons)
-* Email Address: `Email Address`
-* On probation or parole?: `On probation or parole` (Radio buttons)
-* Serving a sentence?: `Serving a sentence` (Radio buttons)
-* Charged with a crime?: `Charged with a crime` (Radio buttons)
-* If you are on probation, where and until when?: `If probation where and when?`
-* Have you EVER been arrested or convicted of a crime OUTSIDE of San Francisco?: `Arrested outside SF` (Radio button)
-* If yes, list all the dates: `Dates arrested outside SF`
-* Are you currently employed: `Employed` (Radio button)
-* What is your monthly income?: `What is your monthly income`
-* What is your total monthly expense for essential needs? `Monthly expenses`
-* How did you hear about the Clean Slate Program? `How did you hear about the Clear My Record Program`
+We have not successfully recreated this form from scratch. We have made edits to specific text on this page (name of the Public Defender) and uploaded the revised version of the form.
 
 **Page Two**
 * Last Name: `LastName`
