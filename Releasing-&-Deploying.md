@@ -1,6 +1,6 @@
 ## Environments
 
-We have 4 Lambda deployments:
+We have 3 Lambda deployments:
 
 - `cmr-demo-r2`, deploys the `master` branch. This app 
   contains fake data and is used for demoing the functionality or 
