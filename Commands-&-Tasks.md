@@ -1,10 +1,10 @@
 ### Routine Development Commands
 
 - `./manage.py shell_plus`. This opens an ipython shell with a bunch of 
-auto-imports all models and other helpful objects.
+auto-imports for all models and other helpful objects.
 - `./manage.py migrate`. Used to migrate the database.
 - `./manage.py behave`. Runs browser tests.
-- `./manage.py test`. Runs Django test suite.
+- `./manage.py test`. Runs Django non-browser test suite.
 - `./manage.py runserver`. Runs the local development server.
 
 ### Fixture management Commands
@@ -12,22 +12,19 @@ auto-imports all models and other helpful objects.
 - `./manage.py load_essential_data`. Loads important fixtures that are used 
   in all environments, such as counties, organizations, and groups.
 - `./manage.py new_fixtures`. Reloads essential data and then creates fake 
-  seed data (applications, users) for each organization.
+  seed data (applications, users) for each organization and loads that seed data.
 
 ## Regularly-Scheduled Tasks
 
-- `./manage.py send_unopened_apps_notification`. Run daily at 7:00 AM 
-Pacific using Heroku Scheduler. On weekdays, this checks for unread 
-applications and sends each organization an email about the amount of new 
+All scheduled tasks are run using `django-celery-beat` and a clock process on Heroku.
+
+- `./manage.py send_unopened_apps_notification`. On weekdays, this checks for unread applications and sends each organization an email about the amount of new 
 applications that are waiting for them. It then sends a slack notification 
 reporting on the totals for each organization.
-- `./manage.py send_followups`. Run daily at Noon 
-Pacific using Heroku Scheduler. On weekdays, this sends an email to any user
- at an organization that doesn't use status notifications.
-- `./manage.py alert_if_org_is_absent`. Run daily at 10 AM Pacfic using Heroku 
-Scheduler. On the first of the month, this will send an email to 
-`clearmyrecord-alerts` alerting us of any 
-organizations that have not logged in recently and have unread applications.
+- `./manage.py alert_admins_if_org_has_unread_applications`. Run on the 1st of the month at 11pm Pacific. This task sends an email to `clearmyrecord-alerts` alerting us of any organizations that have unread applications.
+
+## Not currently running
+- `./manage.py send_followups`. Previously run on weekdays, this task sends an email to any user at an organization that doesn't use status notifications.
 
 ### Other tasks
 
