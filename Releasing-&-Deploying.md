@@ -1,24 +1,25 @@
 ## Environments
 
-We have 3 Lambda deployments:
+We have 2 Heroku deployments:
 
-- `cmr-demo-r2`, deploys the `master` branch. This app 
-  contains fake data and is used for demoing the functionality or 
-  manual testing.
-- `cmr-staging-r2`, deploys the `develop` branch to https://staging.dev.clearmyrecord.org.
-- `cmr-production-r1`, deploys the 'master' branch to https://clearmyrecord.org.
+- `intake-staging`, deploys the `master` branch to https://staging.clearmyrecord.org.
+- `intake-production`, deploys the 'master' branch to https://clearmyrecord.org. The production app can also be updated by promoting the staging app on Heroku.
   
 ## Workflow for Contributing
 
 For any new features, refactors, or fixes, make a new branch off of the 
-`develop` branch. For example, `feature/my-great-new-feature`. When you are 
-ready, make a pull request from the new branch into `develop`.
+`master` branch. For example, `feature/my-great-new-feature`. When you are 
+ready, make a pull request from the new branch into `master`.
+
+Opening a pull request on Github will automatically start a CI build on CircleCI. If the build is green, a review app will be created by Heroku where you can review and interact with a deployed version of the code from your pull request.
 
 Any pull request should either be paired on, or should be reviewed by one of
 the core Clear My Record developers.
 
-Once you are ready code be deployed from the develop branch to staging or master to production using instructions found [here](https://github.com/codeforamerica/intake-playbooks#creating-and-updating-environments) for how to use Update Lambda Environment from the Tower instance.  
+When a pull request is approved and merged to `master`, another CI build will begin, and green builds will be deployed to staging.
 
-## Updating the Tower SSL Certificate
+To deploy to production either promote the staging app (preferred) or directly deploy `master` to production. Both of these actions happen on Heroku.  
 
-Follow directions [here](https://docs.google.com/document/d/1cqujy3ZolYpS-O2_ChJBnQILETX61-aLh8N7A5ENZ_g/edit)
+## Updating the SSL Certificate
+
+Placeholder for new process TBD.
