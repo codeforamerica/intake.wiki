@@ -10,6 +10,8 @@
 [Releasing & Deploying](https://github.com/codeforamerica/intake/wiki/Releasing-&-Deploying)
 
 [Commands & Tasks](https://github.com/codeforamerica/intake/wiki/Commands-&-Tasks)
+
+[Logging](https://github.com/codeforamerica/intake/wiki/Logging)
  
 [Administrative Access](https://github.com/codeforamerica/intake/wiki/Administrative-Access)
 
