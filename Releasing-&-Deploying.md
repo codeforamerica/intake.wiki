@@ -3,7 +3,7 @@
 We have 2 Heroku deployments:
 
 - `intake-staging`, deploys the `master` branch to https://staging.clearmyrecord.org.
-- `intake-production`, deploys the 'master' branch to https://clearmyrecord.org. The production app can also be updated by promoting the staging app on Heroku.
+- `intake-production`, deploys the `master` branch to https://clearmyrecord.org. The production app can also be updated by promoting the staging app on Heroku.
   
 ## Workflow for Contributing
 
