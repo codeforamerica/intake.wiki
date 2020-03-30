@@ -5,13 +5,13 @@
 1. Add the organization's information to `user_accounts/fixtures/organizations
 .json`. If the `is_live` attribute is set to `false`, 
 then the organization will not be an option on the `/apply/` page nor will 
-it be listed on the `/partners/` page on `cmr-prod` (but it will be visible 
-on `cmr-demo`).
+it be listed on the `/partners/` page on `intake-production` (but it will be visible 
+on `intake-staging`).
 1. List the org name and url in `project/jinja2.py` (Ideally this step will 
 be refactored away eventually).
-1. Add a form spec for the county in `formation/forms.py`. Make sure to list it
+1. Add a form specification for the county in `formation/forms.py`. Make sure to list it
  at the bottom in `INPUT_FORM_SPECS`.
-1. Write a method in `intake/tests/mock_county_answers/__init__.py` using 
+1. Write a method in `intake/tests/mock_county_forms/__init__.py` using 
  the slug given in `organizations.json`.
 1. To load your new county and org, run `./manage.py load_essential_data`
 1. Create new seed data and test fixtures for the county by running `./manage
