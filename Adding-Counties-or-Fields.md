@@ -6,7 +6,7 @@
 .json`. If the `is_live` attribute is set to `false`, 
 then the organization will not be an option on the `/apply/` page nor will 
 it be listed on the `/partners/` page on `intake-production` (but it will be visible 
-on `intake-staging`. This can be changed by setting the `LIVE_COUNTY_CHOICES` variable to `False`).
+on `intake-staging`. This can be changed by setting the `ONLY_SHOW_LIVE_COUNTIES` variable to `False`).
 1. List the org name and url in `project/jinja2.py` (Ideally this step will 
 be refactored away eventually).
 1. Add a form specification for the county in `formation/forms.py`. Make sure to list it
