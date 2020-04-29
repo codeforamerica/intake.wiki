@@ -1,12 +1,13 @@
 
 ## Steps for adding a new county:
 
+** Before inviting users **
 1. Add the county information to `intake/fixtures/counties.json`
 1. Add the organization's information to `user_accounts/fixtures/organizations
 .json`. If the `is_live` attribute is set to `false`, 
 then the organization will not be an option on the `/apply/` page nor will 
 it be listed on the `/partners/` page on `intake-production` (but it will be visible 
-on `intake-staging`. This can be changed by setting the `ONLY_SHOW_LIVE_COUNTIES` variable to `False`).
+on `intake-staging`. This can be changed by setting the `ONLY_SHOW_LIVE_COUNTIES` variable to `False`). Be sure to also set 'is_accepting_applications' and 'is_checking_notifications' to false. These should be changed on "go live".
 1. List the org name and url in `project/jinja2.py` (Ideally this step will 
 be refactored away eventually).
 1. Add a form specification for the county in `formation/forms.py`. Make sure to list it
@@ -26,6 +27,12 @@ new_fixtures`
 reviewing applications or opening PDF printouts shows all the information 
 necessary.
 
+** Inviting county/org users **
+1. Follow directions [here](https://github.com/codeforamerica/intake/wiki/Administrative-Access#inviting-new-users). Only set "application_reviewers" as the permission group.
+
+** On go-live **
+1. In `user_accounts/fixtures/organizations.json`, update `is_receiving_agency`, `is_checking_notifications`, and `is_live` to `true`. Commit, push, deploy.
+
 ## Steps for adding a new field:
 
 1. add a class to `formation/fields.py`, and inherit from a field type that 
@@ -42,4 +49,16 @@ template, using the `_display` suffix.
 1. List the field in `printing/pdf_form_display.py` so that it will be shown
  in printouts.
  
- 
+## Updating committed fixtures
+
+Sometimes edits to database models are made in the admin interface, which causes our committed fixtures (like 
+`user_accounts/fixtures/organizations.json`) to become out-of-date. If we suspect this as happened, we should fetch and commit the latest fixtures to our local repository.
+
+To do so, run:
+```
+export $(lpass show --notes "CMR Intake .env.prod" | xargs) && DJANGO_SETTINGS_MODULE=project.settings.prod make db.dump_fixtures
+```
+
+You will need to have access to the CMR-developers shared LastPass folder.
+
+If you need to update the environment variables in the LastPass note, you can run `heroku config -a intake-production > .env.prod`, edit to make bash-compatible, and update note in LastPass.

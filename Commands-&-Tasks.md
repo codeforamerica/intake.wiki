@@ -18,12 +18,9 @@ auto-imports for all models and other helpful objects.
 
 All scheduled tasks are run using `django-celery-beat` and a clock process on Heroku.
 - `./manage.py alert_admins_if_org_has_unread_applications`. Run on the 1st of the month at 11pm Pacific. This task sends an email to `clearmyrecord-alerts` alerting us of any organizations that have unread applications.
-
-## Not currently running
-- `./manage.py send_unopened_apps_notification`. Previously run on weekdays, this checks for unread applications and sends each organization an email about the amount of new 
-applications that are waiting for them. It then sends a slack notification 
-reporting on the totals for each organization.
-- `./manage.py send_followups`. Previously run on weekdays, this task sends an email to any user at an organization that doesn't use status notifications.
+- `./manage.py send_unopened_apps_notification`. Run on weekdays at 7am, this checks for unread applications and sends each organization an email about the amount of new 
+applications that are waiting for them. It then sends a slack notification reporting on the totals for each organization.
+- `./manage.py send_followups`. Run on weekdays at 10am, this task sends an email to any user at an organization that doesn't use status notifications.
 
 ### Other tasks
 
