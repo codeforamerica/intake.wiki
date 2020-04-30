@@ -1,7 +1,7 @@
 
 ## Steps for adding a new county:
 
-** Before inviting users **
+**Before inviting users**
 1. Add the county information to `intake/fixtures/counties.json`
 1. Add the organization's information to `user_accounts/fixtures/organizations
 .json`. If the `is_live` attribute is set to `false`, 
@@ -27,10 +27,10 @@ new_fixtures`
 reviewing applications or opening PDF printouts shows all the information 
 necessary.
 
-** Inviting county/org users **
+**Inviting county/org users**
 1. Follow directions [here](https://github.com/codeforamerica/intake/wiki/Administrative-Access#inviting-new-users). Only set "application_reviewers" as the permission group.
 
-** On go-live **
+**On go-live**
 1. In `user_accounts/fixtures/organizations.json`, update `is_receiving_agency`, `is_checking_notifications`, and `is_live` to `true`. Commit, push, deploy.
 
 ## Steps for adding a new field:
