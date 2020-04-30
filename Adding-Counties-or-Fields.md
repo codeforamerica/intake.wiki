@@ -56,8 +56,11 @@ Sometimes edits to database models are made in the admin interface, which causes
 
 To do so, run:
 ```
-export $(lpass show --notes "CMR Intake .env.prod" | xargs) && DJANGO_SETTINGS_MODULE=project.settings.prod make db.dump_fixtures
+export $(lpass show --notes "CMR Intake .env.prod" | xargs) && DJANGO_SETTINGS_MODULE=project.settings.prod make db.dump_fixtures && exit
 ```
+This will close your shell session once complete, to prevent production environment variables from remaining set in your session.
+
+**If the script fails, be sure to exit the session, because the environment variables will remain set in the environment.** 
 
 You will need to have access to the CMR-developers shared LastPass folder.
 
