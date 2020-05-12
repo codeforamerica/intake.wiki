@@ -3,6 +3,7 @@
     - [Inviting New Users](#inviting-new-users)
     - [Permission Groups](#permission-groups)
     - [Using the Django Admin](#using-the-django-admin)
+    - [Making a User Inactive](#making-a-user-inactive)
     - [Using clips](#using-clips)
 - [3rd Party services](#3rd-party-services)
     - [LastPass](#lastpass)
@@ -68,6 +69,17 @@ credentials.
 
 Accessing the admin site is necessary for marking new users as staff or 
 superuser, or for changing their groups or permissions.
+
+### Making a User Inactive
+
+When we need to "delete" a user, whether a legal aid partner or CFA staff, mark them as inactive in the Django console. Do not delete them.
+
+To mark them inactive:
+1. Log into Django admin (see [Using the Django Admin](#using-the-django-admin)
+1. Find the user's profile on the [User administration page](https://www.clearmyrecord.org/admin/auth/user/), and click to view
+1. Uncheck the 'active' box and click 'Save'
+
+The user will lose the ability to log in and will no longer receive notifications.
 
 ### Using clips
 
