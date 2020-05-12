@@ -2,7 +2,7 @@
 
 Limited sets of the production data are committed to the repository and loaded into each environment upon release (including test, review, staging, and production). We also have tests that rely on some of these fixtures. Additionally, there are some things we can currently only do by modifying the fixture files, like adding a county or organization (see steps above).
 
-For this reason, we should treat our committed fixtures as the source of truth and try to edit them (and then load them into production) instead of editing information in the admin interface.
+For this reason, we should treat our committed fixtures as the source of truth and try to edit them (and then load them into production) instead of editing information in the admin interface. [**Note:** This does not include users—see [below](#managing-users)]
 
 If we suspect that any of these have been edited in the Django admin, we should update them using [the steps below](#updating-fixtures-from-production-database) as soon as possible.
 
