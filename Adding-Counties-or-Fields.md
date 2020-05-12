@@ -51,8 +51,31 @@ template, using the `_display` suffix.
  
 ## Updating committed fixtures
 
-Sometimes edits to database models are made in the admin interface, which causes our committed fixtures (like 
-`user_accounts/fixtures/organizations.json`) to become out-of-date. If we suspect this as happened, we should fetch and commit the latest fixtures to our local repository.
+Limited sets of the production data are committed to the repository and used to seed development, test, and staging environments. We also have tests that rely on some of these fixtures. Additionally, there are some things we can currently only do by modifying the fixture files, like adding a county or organization (see steps above).
+
+For this reason, we should treat our committed fixtures as the source of truth and try to edit them (and then load them into production) instead of editing information in the admin interface.
+
+If we suspect that any of these have been edited in the Django admin, we should update them using [the steps below](#updating-fixtures-from-production-database) as soon as possible.
+
+Here are the essential fixtures loaded when `manage.py load_essential_data` is run:
+* `intake/fixtures/county.json` - [County in Django admin](https://www.clearmyrecord.org/admin/intake/county/)
+* `intake/fixtures/template_options.json` - not in Django admin
+* `user_accounts/fixtures/organizations.json` - [Organization in Django admin](https://www.clearmyrecord.org/admin/user_accounts/organization/_
+* `user_accounts/fixtures/addresses.json` - 'Addresses' in edit view for a specific [Organization](https://www.clearmyrecord.org/admin/user_accounts/organization/)
+* `user_accounts/fixtures/groups.json` - [Group in Django admin](https://www.clearmyrecord.org/admin/auth/group/), used to manage permissions
+
+### Updating production database from fixtures
+
+If we need to update one of the above models in the production database (County, Organization, or Group), update their corresponding JSON file above and add/edit/delete any related tests. Commit and push.
+
+We run the `load_essential_data` as part of the Heroku release on all environments. This  [Django `loaddata` command](https://docs.djangoproject.com/en/2.0/ref/django-admin/#loaddata). This means that **any updates to existing models made in the database that are not reflected in the fixtures will be wiped out on next deploy. If we suspect that data has been modified in the Django interface, we should update the fixtures via steps below before the next deploy.**
+
+For more information about fixtures and their intended use, see the [Django docs](https://docs.djangoproject.com/en/2.0/howto/initial-data/).
+
+### Updating fixtures from production database
+
+Sometimes edits to database objects are made in the admin interface, which causes our committed fixtures (like 
+`user_accounts/fixtures/organizations.json`) to become out-of-date. **If we suspect this as happened, we should fetch and commit the latest fixtures to our local repository before the next deploy.**
 
 To do so, run:
 ```
@@ -65,3 +88,4 @@ This will close your shell session once complete, to prevent production environm
 You will need to have access to the CMR-developers shared LastPass folder.
 
 If you need to update the environment variables in the LastPass note, you can run `heroku config -a intake-production > .env.prod`, edit to make bash-compatible, and update note in LastPass.
+
