@@ -1,6 +1,6 @@
 ## Managing Counties, Orgs, and Permissions (Fixtures vs Database)
 
-Limited sets of the production data are committed to the repository and used to seed development, test, and staging environments. We also have tests that rely on some of these fixtures. Additionally, there are some things we can currently only do by modifying the fixture files, like adding a county or organization (see steps above).
+Limited sets of the production data are committed to the repository and loaded into each environment upon release (including test, review, staging, and production). We also have tests that rely on some of these fixtures. Additionally, there are some things we can currently only do by modifying the fixture files, like adding a county or organization (see steps above).
 
 For this reason, we should treat our committed fixtures as the source of truth and try to edit them (and then load them into production) instead of editing information in the admin interface.
 
