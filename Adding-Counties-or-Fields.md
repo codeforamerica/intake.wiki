@@ -40,7 +40,7 @@ If you need to update the environment variables in the LastPass note, you can ru
 
 ### Managing Users
 
-Users and their preferences are managed entirely via the Django admin interface. See the [the related page in the wiki](./Django-Admin-(managing-users,-using-Clips)) for more information.
+Users and their preferences are managed entirely via the Django admin interface. See the [related page in the wiki](./Django-Admin-(managing-users,-using-Clips)) for more information.
 
 ## Steps for adding a new county:
 
