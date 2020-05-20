@@ -19,7 +19,3 @@ the core Clear My Record developers.
 When a pull request is approved and merged to `master`, another CI build will begin, and green builds will be deployed to staging.
 
 To deploy to production either promote the staging app (preferred) or directly deploy `master` to production. Both of these actions happen on Heroku.  
-
-## Updating the SSL Certificate
-
-Placeholder for new process TBD.
