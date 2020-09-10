@@ -1,7 +1,7 @@
 ## Requirements
 To get a local version of intake running, you'll need to have the following 
 installed:
-*   [Node.js and npm](https://github.com/codeforamerica/howto/blob/master/Node.js.md)
+*   [Node.js and npm](https://treehouse.github.io/installation-guides/mac/node-mac.html)
 *   [PostgreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
 *   Python 3.6: We recommend using `pyenv` to manage your python versions across projects.
 ```sh
