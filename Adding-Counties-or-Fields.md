@@ -9,7 +9,7 @@ If we suspect that any of these have been edited in the Django admin, we should 
 Here are the essential fixtures loaded when `manage.py load_essential_data` is run:
 * `intake/fixtures/county.json` - [County in Django admin](https://www.clearmyrecord.org/admin/intake/county/)
 * `intake/fixtures/template_options.json` - not in Django admin
-* `user_accounts/fixtures/organizations.json` - [Organization in Django admin](https://www.clearmyrecord.org/admin/user_accounts/organization/_
+* `user_accounts/fixtures/organizations.json` - [Organization in Django admin](https://www.clearmyrecord.org/admin/user_accounts/organization/)
 * `user_accounts/fixtures/addresses.json` - 'Addresses' in edit view for a specific [Organization](https://www.clearmyrecord.org/admin/user_accounts/organization/)
 * `user_accounts/fixtures/groups.json` - [Group in Django admin](https://www.clearmyrecord.org/admin/auth/group/), used to manage permissions
 
