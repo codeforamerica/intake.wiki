@@ -14,9 +14,14 @@ brew reinstall zlib bzip2
 Add the following lines to your .bash_profile, .zshrc or similar shell config
 
 ```sh
-export PATH="$HOME/.pyenv/bin:$PATH"
+# Load pyenv automatically
+export PYENV_ROOT="$HOME/.pyenv"
+export PATH="$PYENV_ROOT/bin:$PATH"
 export PATH="/usr/local/bin:$PATH"
+
+eval "$(pyenv init --path)"
 eval "$(pyenv init -)"
+
 export LDFLAGS="-L/usr/local/opt/zlib/lib -L/usr/local/opt/bzip2/lib"
 export CPPFLAGS="-I/usr/local/opt/zlib/include -I/usr/local/opt/bzip2/include"
 ```
