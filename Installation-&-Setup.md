@@ -4,10 +4,27 @@ installed:
 *   [Node.js and npm](https://treehouse.github.io/installation-guides/mac/node-mac.html)
 *   [PostgreSQL](https://github.com/codeforamerica/howto/blob/master/PostgreSQL.md)
 *   Python 3.6: We recommend using `pyenv` to manage your python versions across projects.
+
+You may encounter issues when installing Python 3.6.8. [The most recent solution we've found is on Stack Overflow](https://stackoverflow.com/a/66483524).
 ```sh
 brew install pyenv
-eval "$(pyenv init -)" #also add this to your .bash_profile or similar shell config
-CFLAGS="-I$(xcrun --show-sdk-path)/usr/include" pyenv install 3.6.8
+brew reinstall zlib bzip2
+```
+
+Add the following lines to your .bash_profile, .zshrc or similar shell config
+
+```sh
+export PATH="$HOME/.pyenv/bin:$PATH"
+export PATH="/usr/local/bin:$PATH"
+eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
+export LDFLAGS="-L/usr/local/opt/zlib/lib -L/usr/local/opt/bzip2/lib"
+export CPPFLAGS="-I/usr/local/opt/zlib/include -I/usr/local/opt/bzip2/include"
+```
+
+Install Python 3.6.8
+```sh
+CFLAGS="-I$(brew --prefix openssl)/include -I$(brew --prefix bzip2)/include -I$(brew --prefix readline)/include -I$(xcrun --show-sdk-path)/usr/include" LDFLAGS="-L$(brew --prefix openssl)/lib -L$(brew --prefix readline)/lib -L$(brew --prefix zlib)/lib -L$(brew --prefix bzip2)/lib" pyenv install --patch 3.6.8 < <(curl -sSL https://github.com/python/cpython/commit/8ea6353.patch\?full_index\=1)
 ```
 If you are using `pyenv` then in the terminal `python` will refer to whichever version of python is currently set by `pyenv`.
 
