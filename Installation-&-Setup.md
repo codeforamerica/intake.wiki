@@ -14,7 +14,7 @@ If you are using `pyenv` then in the terminal `python` will refer to whichever v
 *   OpenJDK 8: OpenJDK is the open source version of Java
 ```sh
 brew tap adoptopenjdk/openjdk
-brew cask install adoptopenjdk8
+brew install adoptopenjdk8 --cask
 ```
 
 You may have a newer version of OpenJDK or Java already installed on your machine. You will need to uninstall all other versions of OpenJDK and Java. Check that you have the correct version with
